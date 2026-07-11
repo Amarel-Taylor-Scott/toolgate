@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolgate"
+version = "0.1.0"
+description = "A capability firewall for agent tool calls: declarative allow/deny/confirm/dry-run/redact policies, call budgets, and transactions with an undo journal — a pure, deterministic decision engine that never performs IO itself. Stdlib-only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Amarel Taylor Scott" }]
+keywords = ["agents", "llm", "tool-calling", "policy", "capability",
+            "firewall", "guardrails", "permissions", "dry-run", "redaction",
+            "undo", "transactions", "audit", "sandbox"]
+dependencies = []
+
+[project.scripts]
+toolgate = "toolgate.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["toolgate"]
