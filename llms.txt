@@ -1,0 +1,32 @@
+# toolgate
+
+> A capability firewall for agent tool calls: declarative allow/deny/confirm/dry-run/redact policy + budgets, with mutating calls wrapped in transactions backed by a policy-checked undo journal (plan-then-commit). Deterministic, zero deps. A capability firewall for agent tool calls.
+
+## Start here
+
+- [README](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md): what it is and how to use it
+
+## On the front page
+
+- [Why](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md#why): An agent with tools is an agent with capabilities, and capabilities need boundaries that live outside the model's judgment:
+- [Install](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md#install): The package named toolgate on PyPI is a different project by another author.
+- [CLI](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md#cli): check exits 0 for allow/dry_run, 3 for confirm, 1 for deny (2 for load/usage errors). lint prints each problem and exits 1 if any.
+- [Policy reference](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md#policy-reference): A policy is {"default": , "rules": [ , ...]}. default (applied when no rule matches) is "deny" unless you say otherwise.
+- [Predicate ops](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md#predicate-ops): Each predicate is {"field": , "op": , "value": }. Predicates look at top-level arg fields; a missing field makes the predicate false (for every op, including ne).
+- [Decisions, budgets, audit](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/README.md#decisions-budgets-audit): gate.check(tool, args) returns a Decision with verdict, rule_id, reason, redacted_args, seq (strictly increasing per gate), tool, and t (only if you passed clock=, toolgate never
+
+## Parts
+
+- [toolgate/__init__.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/__init__.py): toolgate, a capability firewall for agent tool calls. File toolgate/__init__.py.
+- [cli.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/cli.py): Command-line interface: check / explain / lint a policy file. File toolgate/cli.py.
+- [errors.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/errors.py): Exception types for toolgate. File toolgate/errors.py.
+- [gate.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/gate.py): The Gate: a pure, deterministic decision engine around your tools. File toolgate/gate.py.
+- [policy.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/policy.py): Policy: an ordered set of rules plus a default verdict. File toolgate/policy.py.
+- [rules.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/rules.py): Rules: tool globs plus argument predicates. File toolgate/rules.py.
+- [txn.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/txn.py): Transactions with an undo journal. File toolgate/txn.py.
+- [__main__.py](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/toolgate/__main__.py): Allow python -m toolgate. File toolgate/__main__.py.
+
+## As data
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/graph/items.jsonl): everything above, one JSON object a line
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/toolgate/blob/main/graph/connections.jsonl): what belongs to what
