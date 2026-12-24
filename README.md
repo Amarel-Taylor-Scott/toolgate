@@ -30,8 +30,10 @@ decisions, always.
 ## Install
 
 ```bash
-pip install toolgate
+pip install git+https://github.com/Amarel-Taylor-Scott/toolgate
 ```
+
+The package named `toolgate` on PyPI is a different project by another author.
 
 Or vendor it — the package is a handful of stdlib-only files.
 
